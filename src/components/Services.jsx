@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronRightIcon } from './Icons';
 
@@ -48,9 +48,25 @@ const SERVICES_DATA = [
 ];
 
 const Services = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [slideState, setSlideState] = useState({ current: 0, previous: null, animId: 0 });
   const [isPaused, setIsPaused] = useState(false);
   const touchStartXRef = useRef(null);
+
+  const goToIndex = useCallback((nextIdx) => {
+    setSlideState((prev) => {
+      const normalized = (nextIdx + SERVICES_DATA.length) % SERVICES_DATA.length;
+      if (normalized === prev.current) return prev;
+      return { current: normalized, previous: prev.current, animId: prev.animId + 1 };
+    });
+  }, []);
+
+  // Preload all 5 local service visuals once on mount so left-to-right slides never flash
+  useEffect(() => {
+    SERVICES_DATA.slice(1).forEach((item) => {
+      const img = new window.Image();
+      img.src = item.image;
+    });
+  }, []);
 
   useEffect(() => {
     if (isPaused) return;
@@ -60,8 +76,12 @@ const Services = () => {
     if (prefersReduced) return;
 
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SERVICES_DATA.length);
-    }, 4500);
+      setSlideState((prev) => ({
+        current: (prev.current + 1) % SERVICES_DATA.length,
+        previous: prev.current,
+        animId: prev.animId + 1,
+      }));
+    }, 3500);
 
     return () => clearInterval(timer);
   }, [isPaused]);
@@ -69,10 +89,10 @@ const Services = () => {
   const handleKeyDown = (e, idx) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
-      setActiveIndex((idx + 1) % SERVICES_DATA.length);
+      goToIndex(idx + 1);
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
-      setActiveIndex((idx - 1 + SERVICES_DATA.length) % SERVICES_DATA.length);
+      goToIndex(idx - 1);
     }
   };
 
@@ -85,28 +105,18 @@ const Services = () => {
     const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
     touchStartXRef.current = null;
     if (Math.abs(deltaX) > 48) {
-      setActiveIndex((prev) =>
-        deltaX < 0
-          ? (prev + 1) % SERVICES_DATA.length
-          : (prev - 1 + SERVICES_DATA.length) % SERVICES_DATA.length
-      );
+      goToIndex(deltaX > 0 ? slideState.current + 1 : slideState.current - 1);
     }
   };
 
-  const activeService = SERVICES_DATA[activeIndex];
+  const activeService = SERVICES_DATA[slideState.current];
+  const previousService =
+    slideState.previous !== null ? SERVICES_DATA[slideState.previous] : null;
 
   return (
     <section
       id="services"
       className="bg-white text-[#262626] w-full py-20 lg:py-24 relative border-b border-[#CCCCCC]"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) {
-          setIsPaused(false);
-        }
-      }}
     >
       {/* Centered Header: Compact Soft Pill + Single-Line Two-Tone Headline */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10 text-center mb-12 lg:mb-14">
@@ -122,7 +132,7 @@ const Services = () => {
         </h2>
       </div>
 
-      {/* Full-Bleed-Left 50/50 Showcase Split */}
+      {/* Full-Bleed-Left 50/50 Showcase Split with Automatic Left-to-Right Slide */}
       <div
         className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0"
         onTouchStart={handleTouchStart}
@@ -131,24 +141,29 @@ const Services = () => {
         {/* Left Visual Column (Flush Left Edge on Desktop + Centered Horizontal Dash Bars) */}
         <div className="lg:col-span-6 px-6 sm:px-10 lg:px-0">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#091345]">
-            {SERVICES_DATA.map((service, idx) => {
-              const isCurrent = idx === activeIndex;
-              return (
-                <img
-                  key={service.code}
-                  src={service.image}
-                  alt={service.imageAlt}
-                  width={1280}
-                  height={720}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  aria-hidden={!isCurrent}
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
-                    isCurrent ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                  }`}
-                />
-              );
-            })}
+            {previousService && (
+              <img
+                key={`out-${slideState.animId}`}
+                src={previousService.image}
+                alt=""
+                aria-hidden="true"
+                width={1280}
+                height={720}
+                className="service-slide-out-right absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+              />
+            )}
+            <img
+              key={`in-${slideState.animId}`}
+              src={activeService.image}
+              alt={activeService.imageAlt}
+              width={1280}
+              height={720}
+              loading="eager"
+              decoding="async"
+              className={`absolute inset-0 w-full h-full object-cover object-center z-10 ${
+                previousService ? 'service-slide-in-ltr' : ''
+              }`}
+            />
           </div>
 
           {/* Centered Horizontal Dash Indicators */}
@@ -156,9 +171,11 @@ const Services = () => {
             role="tablist"
             aria-label="Next Wave service capabilities"
             className="flex items-center justify-center gap-2 mt-3"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
           >
             {SERVICES_DATA.map((service, idx) => {
-              const isActive = idx === activeIndex;
+              const isActive = idx === slideState.current;
               return (
                 <button
                   key={service.code}
@@ -168,7 +185,7 @@ const Services = () => {
                   aria-selected={isActive}
                   aria-controls="service-showcase-panel"
                   aria-label={`${service.code} ${service.name}`}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => goToIndex(idx)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
                   className="group py-3 px-0.5 flex items-center justify-center cursor-pointer"
                 >
@@ -185,14 +202,19 @@ const Services = () => {
           </div>
         </div>
 
-        {/* Right Narrative Column (Clean, Uncluttered, Airy Whitespace) */}
+        {/* Right Narrative Column (Synchronized Left-to-Right Slide) */}
         <div
           id="service-showcase-panel"
           role="tabpanel"
-          aria-labelledby={`service-tab-${activeIndex}`}
-          className="lg:col-span-6 px-6 sm:px-10 lg:pl-14 xl:pl-16 lg:pr-12 xl:pr-20 flex items-center"
+          aria-labelledby={`service-tab-${slideState.current}`}
+          className="lg:col-span-6 px-6 sm:px-10 lg:pl-14 xl:pl-16 lg:pr-12 xl:pr-20 flex items-center overflow-hidden"
         >
-          <div key={activeService.code} className="service-panel-enter max-w-[640px] w-full pb-6 lg:pb-8">
+          <div
+            key={`text-${slideState.animId}`}
+            className={`max-w-[640px] w-full pb-6 lg:pb-8 ${
+              previousService ? 'service-text-in-ltr' : ''
+            }`}
+          >
             <h3 className="font-poppins font-semibold text-2xl sm:text-3xl tracking-[-0.02em] mb-4 flex items-baseline gap-2.5">
               <span className="text-[#666666]/70 tabular-nums">{activeService.code}</span>
               <span className="text-[#262626]">{activeService.name}</span>
@@ -204,6 +226,10 @@ const Services = () => {
 
             <Link
               href="/contact"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocus={() => setIsPaused(true)}
+              onBlur={() => setIsPaused(false)}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0E9ED9]/10 hover:bg-[#076C96] text-[#076C96] hover:text-white font-poppins font-medium text-xs transition-colors duration-200 min-h-[38px]"
             >
               <span>Learn More</span>

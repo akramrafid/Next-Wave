@@ -119,19 +119,45 @@ section[id] {
   animation: heroCaretBlink 0.95s step-end infinite;
 }
 
-@keyframes servicePanelEnter {
+@keyframes serviceSlideInLtr {
   0% {
-    opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(-100%);
   }
   100% {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
-.service-panel-enter {
-  animation: servicePanelEnter 0.35s var(--ease-out-expo) both;
+@keyframes serviceSlideOutRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes serviceTextInLtr {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.service-slide-in-ltr {
+  animation: serviceSlideInLtr 0.65s var(--ease-brand) both;
+}
+
+.service-slide-out-right {
+  animation: serviceSlideOutRight 0.65s var(--ease-brand) both;
+}
+
+.service-text-in-ltr {
+  animation: serviceTextInLtr 0.55s var(--ease-brand) both;
 }
 
 /* Skeleton Shimmer for Loading States */
@@ -163,7 +189,9 @@ section[id] {
   .clients-marquee-ltr,
   .clients-marquee-ltr-slow,
   .hero-caret,
-  .service-panel-enter,
+  .service-slide-in-ltr,
+  .service-slide-out-right,
+  .service-text-in-ltr,
   .skeleton-shimmer {
     animation: none !important;
   }

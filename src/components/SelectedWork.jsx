@@ -277,12 +277,6 @@ const SelectedWork = () => {
       ref={sectionRef}
       className="bg-[#262626] text-white w-full py-20 md:py-28 relative overflow-hidden border-b border-white/15"
     >
-      {/* Subtle Ambient Brand Watermark Geometry */}
-      <BrandWaveOutline
-        className="pointer-events-none select-none absolute -left-24 top-10 w-[520px] h-[520px] text-white"
-        strokeOpacity={0.05}
-      />
-
       <div className="max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-14 relative z-10">
         {/* Bold Obsidian Header Band (Respects No-Kicker Rule) */}
         <div className="sw-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-8 relative">
