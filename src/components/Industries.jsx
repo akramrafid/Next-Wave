@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import { BrandWaveOutline } from './BrandWatermark';
 import { ArrowUpRightIcon, GlobalIcon } from './Icons';
 
 const sectors = [
@@ -69,10 +68,6 @@ const Industries = () => {
 
           {/* Right: Brand Guide Gradient Global Ambition */}
           <div className="lg:col-span-6 bg-nw-gradient text-white p-8 sm:p-12 lg:p-14 flex flex-col justify-between relative overflow-hidden">
-            <BrandWaveOutline
-              className="pointer-events-none select-none absolute -right-10 -bottom-10 w-60 h-60 text-white"
-              strokeOpacity={0.18}
-            />
             <div className="relative z-10">
               <h3 className="font-poppins font-semibold text-2xl sm:text-3xl lg:text-4xl text-white tracking-[-0.02em] leading-tight mb-5 max-w-[18ch]">
                 From Bangladesh. For The World.

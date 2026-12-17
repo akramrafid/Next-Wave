@@ -13,7 +13,6 @@ import {
   PaletteIcon,
   QuoteIcon,
 } from './Icons';
-import { BrandWaveOutline } from './BrandWatermark';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,17 +130,6 @@ const Team = () => {
           },
           '-=0.4'
         );
-
-      gsap.to('.team-wave-mark', {
-        yPercent: -10,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.team-manifesto-band',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -437,10 +425,6 @@ const Team = () => {
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#091345]/60 via-[#091345]/25 to-[#091345]/45"
-              />
-              <BrandWaveOutline
-                className="team-wave-mark pointer-events-none select-none absolute -right-10 -bottom-10 w-56 h-56 text-white"
-                strokeOpacity={0.22}
               />
 
               <div className="relative z-10">
