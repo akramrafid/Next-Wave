@@ -1,17 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { BrandWaveOutline } from './BrandWatermark';
 import { ArrowUpRightIcon, WhatsAppIcon } from './Icons';
 
 const CTA = () => {
   return (
     <section className="w-full bg-nw-gradient text-white relative overflow-hidden border-b border-white/15">
-      {/* Brand Guidelines Closing Slide Outline N-Wave */}
-      <BrandWaveOutline
-        className="pointer-events-none select-none -right-12 -bottom-16 w-[320px] sm:w-[440px] h-[320px] sm:h-[440px] text-white absolute"
-        strokeOpacity={0.22}
-      />
-
       <div className="max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-14 relative z-10 py-20 sm:py-24 md:py-28">
         <div className="max-w-3xl">
           <h2 className="font-poppins font-medium text-4xl sm:text-5xl md:text-6xl lg:text-[64px] text-white uppercase tracking-[-0.02em] leading-[1.06] mb-6 [text-wrap:balance]">
@@ -27,7 +20,7 @@ const CTA = () => {
               href="/contact"
               className="inline-flex items-center gap-2.5 bg-white hover:bg-[#F7F7F7] text-[#262626] px-8 py-4 rounded-[2px] font-poppins font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase transition-colors duration-150 min-h-[48px]"
             >
-              <span>Start a Conversation</span>
+              <span>Say Hello</span>
               <ArrowUpRightIcon size={17} />
             </Link>
 

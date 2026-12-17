@@ -8,8 +8,8 @@ import { ArrowUpRightIcon, CloseCircleIcon, MenuIcon } from './Icons';
 
 const navLinks = [
   { label: 'ABOUT',    type: 'hash', target: '#about'    },
-  { label: 'WORK',     type: 'hash', target: '#work'     },
   { label: 'SERVICES', type: 'hash', target: '#services' },
+  { label: 'WORK',     type: 'hash', target: '#work'     },
   { label: 'APPROACH', type: 'hash', target: '#approach' },
   { label: 'INSIGHT',  type: 'hash', target: '#insights' },
   { label: 'CONTACT',  type: 'link', target: '/contact'  },
@@ -111,11 +111,11 @@ const Navbar = () => {
           >
             <BrandLogo
               variant={useLightChrome ? 'light' : 'dark'}
-              className="h-7 sm:h-8 w-auto"
+              className="h-10 sm:h-11 w-auto"
             />
           </Link>
 
-          {/* Desktop Navigation Links (ABOUT, WORK, SERVICES, APPROACH, INSIGHT, CONTACT) */}
+          {/* Desktop Navigation Links (ABOUT, SERVICES, WORK, APPROACH, INSIGHT, CONTACT) */}
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8 xl:gap-10">
             {navLinks.map((link) => {
               const isActive = link.type === 'link' && pathname === link.target;
@@ -165,7 +165,7 @@ const Navbar = () => {
                   : 'bg-white hover:bg-[#F7F7F7] text-[#262626]'
               }`}
             >
-              <span>Start a Conversation</span>
+              <span>Say Hello</span>
               <ArrowUpRightIcon size={15} />
             </Link>
 
@@ -227,7 +227,7 @@ const Navbar = () => {
                 onClick={() => setIsMenuOpen(false)}
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#076C96] hover:bg-[#055475] text-white py-3.5 px-6 rounded-[2px] text-xs font-poppins font-semibold uppercase tracking-[0.14em] transition-colors"
               >
-                <span>Start a Conversation</span>
+                <span>Say Hello</span>
                 <ArrowUpRightIcon size={16} />
               </Link>
             </div>

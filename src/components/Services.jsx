@@ -1,228 +1,215 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { BrandWaveOutline } from './BrandWatermark';
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  ChartIcon,
-  CompassIcon,
-  MegaphoneIcon,
-  PaletteIcon,
-  ProductionIcon,
-} from './Icons';
+import { ChevronRightIcon } from './Icons';
 
-const servicesData = [
+const SERVICES_DATA = [
   {
-    name: "Strategy",
-    icon: CompassIcon,
-    disciplines: "Brand Strategy · Communication Planning · Campaign Design · Media Strategy",
-    desc: "We turn business objectives into clear strategic direction.",
+    code: '01',
+    name: 'Strategy',
+    image: '/services/strategy.jpg',
+    imageAlt: 'Next Wave brand strategy studio desk with architectural layouts and growth analytics',
+    summary:
+      'Clear strategic direction is the foundation of every lasting brand. At Next Wave, our strategists deliver brand strategy, communication planning, campaign design, and media strategy tailored to your commercial goals. We align market insight with disciplined positioning so every initiative builds measurable momentum and long-term competitive advantage.',
   },
   {
-    name: "Creative & Design",
-    icon: PaletteIcon,
-    disciplines: "Brand Identity · Graphic Design · Copywriting · Audio-Visual · Content · Packaging",
-    desc: "We turn strategic thinking into ideas, stories and experiences people remember.",
+    code: '02',
+    name: 'Creative & Design',
+    image: '/services/creative-design.jpg',
+    imageAlt: 'Bespoke luxury packaging systems, brand identity stationery, and azure color swatches',
+    summary:
+      'We turn strategic thinking into ideas, stories, and visual worlds people remember. Our creative team crafts cohesive brand identities, graphic design, persuasive copywriting, audio-visual direction, content systems, and tactile packaging that elevate how audiences experience your business across every physical and digital touchpoint.',
   },
   {
-    name: "Digital & Performance",
-    icon: ChartIcon,
-    disciplines: "Social Media · Paid Campaigns · SEO · Web Design · Performance Marketing",
-    desc: "We connect brands with audiences across digital channels and turn attention into action.",
+    code: '03',
+    name: 'Digital & Performance',
+    image: '/services/digital-performance.jpg',
+    imageAlt: 'Modern agency studio display showing luminous blue digital campaign performance curves',
+    summary:
+      'Connecting brands with modern audiences requires precision across every digital channel. Our specialists drive growth through social media management, targeted paid campaigns, search engine optimization, high-converting web design, and full-funnel performance marketing—turning attention into qualified leads and sustained revenue.',
   },
   {
-    name: "Production & Activation",
-    icon: ProductionIcon,
-    disciplines: "Event Management · OVC & TVC · Photography · Experiential & BTL Campaigns",
-    desc: "We bring ideas to life through production, experiences and brand activation.",
+    code: '04',
+    name: 'Production & Activation',
+    image: '/services/production-activation.jpg',
+    imageAlt: 'Commercial cinema camera rig and softbox studio lighting inside a production stage',
+    summary:
+      'We bring ambitious concepts to life through studio-grade production and memorable on-ground experiences. From event management and experiential BTL activations to OVC and TVC commercials and commercial photography, our production crews handle creative direction, logistics, and execution seamlessly from concept to launch.',
   },
   {
-    name: "PR & Communications",
-    icon: MegaphoneIcon,
-    disciplines: "Corporate Affairs · CSR & Advocacy · Reputation Management · Crisis Communication",
-    desc: "We help organisations communicate with clarity, consistency and confidence.",
-  }
+    code: '05',
+    name: 'PR & Communications',
+    image: '/services/pr-communications.jpg',
+    imageAlt: 'Executive keynote auditorium stage with minimalist glass podium and architectural lighting',
+    summary:
+      'Trust is built through clarity, consistency, and confidence. Our communications specialists safeguard and strengthen your public standing through corporate affairs, CSR and advocacy programs, proactive reputation management, and rapid crisis communication so your organisation leads every conversation with authority.',
+  },
 ];
 
 const Services = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeService = servicesData[activeIndex];
-  const ActiveIcon = activeService.icon;
-  const activeDeliverables = activeService.disciplines.split(' · ');
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartXRef = useRef(null);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SERVICES_DATA.length);
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   const handleKeyDown = (e, idx) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
-      setActiveIndex((idx + 1) % servicesData.length);
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      setActiveIndex((idx + 1) % SERVICES_DATA.length);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
-      setActiveIndex((idx - 1 + servicesData.length) % servicesData.length);
+      setActiveIndex((idx - 1 + SERVICES_DATA.length) % SERVICES_DATA.length);
     }
   };
 
-  return (
-    <section id="services" className="bg-[#F7F7F7] text-[#262626] w-full py-20 md:py-28 relative border-b border-[#CCCCCC]">
-      <div className="max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-14">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-poppins font-semibold text-[#262626] tracking-[-0.02em]">
-            The 360 Spectrum
-          </h2>
-          <p className="text-[#262626]/75 text-sm sm:text-base max-w-[44ch] font-sans leading-relaxed [text-wrap:pretty]">
-            End-to-end marketing capabilities, connecting commercial insight to lasting brand impact.
-          </p>
-        </div>
+  const handleTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
 
-        {/* Interactive Split Capability Console (5:7 Brand Guide Swiss Architecture) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#CCCCCC] bg-white">
-          {/* Left Selector Column */}
+  const handleTouchEnd = (e) => {
+    if (touchStartXRef.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(deltaX) > 48) {
+      setActiveIndex((prev) =>
+        deltaX < 0
+          ? (prev + 1) % SERVICES_DATA.length
+          : (prev - 1 + SERVICES_DATA.length) % SERVICES_DATA.length
+      );
+    }
+  };
+
+  const activeService = SERVICES_DATA[activeIndex];
+
+  return (
+    <section
+      id="services"
+      className="bg-white text-[#262626] w-full py-20 lg:py-24 relative border-b border-[#CCCCCC]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
+    >
+      {/* Centered Header: Compact Soft Pill + Single-Line Two-Tone Headline */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 text-center mb-12 lg:mb-14">
+        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F7F7F7] border border-[#CCCCCC]/50 text-[#262626] font-poppins text-xs font-medium">
+          Our Services
+        </span>
+
+        <h2 className="mt-4 font-poppins font-semibold text-2xl sm:text-3xl tracking-[-0.02em] leading-snug">
+          <span className="text-[#666666]">Services Where Our </span>
+          <span className="text-[#262626]">360° Marketing Expertise</span>
+          <span className="text-[#666666]"> Drives Our </span>
+          <span className="text-[#262626]">Partner&apos;s Growth</span>
+        </h2>
+      </div>
+
+      {/* Full-Bleed-Left 50/50 Showcase Split */}
+      <div
+        className="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* Left Visual Column (Flush Left Edge on Desktop + Centered Horizontal Dash Bars) */}
+        <div className="lg:col-span-6 px-6 sm:px-10 lg:px-0">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#091345]">
+            {SERVICES_DATA.map((service, idx) => {
+              const isCurrent = idx === activeIndex;
+              return (
+                <img
+                  key={service.code}
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width={1280}
+                  height={720}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  aria-hidden={!isCurrent}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
+                    isCurrent ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          {/* Centered Horizontal Dash Indicators */}
           <div
             role="tablist"
-            aria-label="Agency capabilities"
-            className="lg:col-span-5 divide-y divide-[#CCCCCC] lg:border-r lg:border-[#CCCCCC] border-b lg:border-b-0 flex flex-col"
+            aria-label="Next Wave service capabilities"
+            className="flex items-center justify-center gap-2 mt-3"
           >
-            {servicesData.map((service, idx) => {
-              const Icon = service.icon;
+            {SERVICES_DATA.map((service, idx) => {
               const isActive = idx === activeIndex;
-              const count = service.disciplines.split(' · ').length;
-
               return (
                 <button
-                  key={service.name}
+                  key={service.code}
                   type="button"
                   role="tab"
                   id={`service-tab-${idx}`}
                   aria-selected={isActive}
-                  aria-controls="service-spotlight-panel"
+                  aria-controls="service-showcase-panel"
+                  aria-label={`${service.code} ${service.name}`}
                   onClick={() => setActiveIndex(idx)}
-                  onMouseEnter={() => setActiveIndex(idx)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className={`w-full text-left px-6 sm:px-8 py-6 lg:py-7 flex items-center justify-between gap-4 transition-colors duration-150 flex-1 ${
-                    isActive
-                      ? 'bg-[#262626] text-white'
-                      : 'bg-white hover:bg-[#F7F7F7] text-[#262626]'
-                  }`}
+                  className="group py-3 px-0.5 flex items-center justify-center cursor-pointer"
                 >
-                  <div className="flex items-start sm:items-center gap-4">
-                    <Icon
-                      size={22}
-                      className={`mt-0.5 sm:mt-0 transition-colors duration-150 ${
-                        isActive ? 'text-[#0E9ED9]' : 'text-[#076C96]'
-                      }`}
-                    />
-                    <div>
-                      <span className="block font-poppins font-semibold text-lg sm:text-xl tracking-[-0.015em]">
-                        {service.name}
-                      </span>
-                      <span
-                        className={`block font-sans text-xs mt-1 ${
-                          isActive ? 'text-[#CCCCCC]' : 'text-[#262626]/70'
-                        }`}
-                      >
-                        {count} core disciplines
-                      </span>
-                    </div>
-                  </div>
-
-                  <ArrowRightIcon
-                    size={18}
-                    className={`transition-transform duration-150 ${
+                  <span
+                    className={`block h-[2.5px] w-7 rounded-full transition-colors duration-300 ${
                       isActive
-                        ? 'text-[#0E9ED9] translate-x-0.5'
-                        : 'text-[#262626]/65'
+                        ? 'bg-[#076C96]'
+                        : 'bg-[#0E9ED9]/30 group-hover:bg-[#0E9ED9]/65'
                     }`}
                   />
                 </button>
               );
             })}
           </div>
-
-          {/* Right Executive Spotlight Panel */}
-          <div
-            id="service-spotlight-panel"
-            role="tabpanel"
-            aria-labelledby={`service-tab-${activeIndex}`}
-            className="lg:col-span-7 bg-[#262626] text-white flex flex-col justify-between"
-          >
-            {/* Brand Gradient Statement Header */}
-            <div className="bg-nw-gradient p-8 sm:p-10 lg:p-12 border-b border-white/15 relative overflow-hidden">
-              <BrandWaveOutline
-                className="pointer-events-none select-none absolute -right-10 -bottom-12 w-56 h-56 text-white"
-                strokeOpacity={0.2}
-              />
-
-              <div className="relative z-10">
-                <div className="flex items-center gap-3.5 mb-4">
-                  <ActiveIcon size={32} className="text-white" />
-                  <h3 className="font-poppins font-semibold text-3xl sm:text-4xl tracking-[-0.02em] text-white">
-                    {activeService.name}
-                  </h3>
-                </div>
-
-                <p className="font-poppins font-medium text-base sm:text-lg text-white/95 leading-relaxed max-w-[44ch] [text-wrap:pretty]">
-                  {activeService.desc}
-                </p>
-              </div>
-            </div>
-
-            {/* Structured Ruled Deliverable Matrix */}
-            <div className="p-8 sm:p-10 lg:p-12 flex-1 flex flex-col justify-between gap-8 bg-[#262626]">
-              <div>
-                <p className="font-poppins text-xs font-medium uppercase tracking-[0.14em] text-[#0E9ED9] mb-4">
-                  Included Capabilities
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-white/15">
-                  {activeDeliverables.map((item) => (
-                    <div
-                      key={item}
-                      className="border-r border-b border-white/15 px-5 py-4 flex items-center justify-between gap-3 bg-[#262626]"
-                    >
-                      <span className="font-sans text-sm sm:text-base text-[#F7F7F7] font-medium">
-                        {item}
-                      </span>
-                      <span className="w-1.5 h-1.5 bg-[#0E9ED9] shrink-0" aria-hidden="true" />
-                    </div>
-                  ))}
-                  {activeDeliverables.length % 2 === 1 && (
-                    <div className="hidden sm:flex border-r border-b border-white/15 px-5 py-4 items-center text-xs font-sans text-[#CCCCCC]">
-                      Integrated 360 Alignment
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Action Rail */}
-              <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-xs sm:text-sm font-sans text-[#CCCCCC]">
-                  Tailored scope &amp; execution roadmap
-                </span>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2.5 bg-white hover:bg-[#F7F7F7] text-[#262626] px-7 py-3.5 rounded-[2px] font-poppins font-semibold text-xs uppercase tracking-[0.12em] transition-colors duration-150 min-h-[48px]"
-                >
-                  <span>Enquire About {activeService.name}</span>
-                  <ArrowUpRightIcon size={16} />
-                </Link>
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Bottom Callout */}
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-sm font-sans text-[#262626]/75">
-            Need a bespoke integrated solution across strategy, creative, and performance?
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-xs font-poppins font-semibold text-[#076C96] hover:text-[#262626] transition-colors uppercase tracking-[0.12em]"
-          >
-            <span>Discuss Your Objectives</span>
-            <ArrowUpRightIcon size={16} />
-          </Link>
+        {/* Right Narrative Column (Clean, Uncluttered, Airy Whitespace) */}
+        <div
+          id="service-showcase-panel"
+          role="tabpanel"
+          aria-labelledby={`service-tab-${activeIndex}`}
+          className="lg:col-span-6 px-6 sm:px-10 lg:pl-14 xl:pl-16 lg:pr-12 xl:pr-20 flex items-center"
+        >
+          <div key={activeService.code} className="service-panel-enter max-w-[640px] w-full pb-6 lg:pb-8">
+            <h3 className="font-poppins font-semibold text-2xl sm:text-3xl tracking-[-0.02em] mb-4 flex items-baseline gap-2.5">
+              <span className="text-[#666666]/70 tabular-nums">{activeService.code}</span>
+              <span className="text-[#262626]">{activeService.name}</span>
+            </h3>
+
+            <p className="font-sans text-sm sm:text-base text-[#666666] leading-relaxed mb-6 [text-wrap:pretty]">
+              {activeService.summary}
+            </p>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0E9ED9]/10 hover:bg-[#076C96] text-[#076C96] hover:text-white font-poppins font-medium text-xs transition-colors duration-200 min-h-[38px]"
+            >
+              <span>Learn More</span>
+              <ChevronRightIcon size={14} />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -25,6 +25,7 @@ const nextConfig = {
         ],
       },
       { source: '/Gallery/:path*', headers: assetCacheControl },
+      { source: '/services/:path*', headers: assetCacheControl },
       { source: "/Client's Logo/:path*", headers: assetCacheControl },
       { source: '/NextWave Logo PNG/:path*', headers: assetCacheControl },
       { source: '/Meet our team/:path*', headers: assetCacheControl },

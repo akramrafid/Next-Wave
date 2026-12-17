@@ -4,13 +4,14 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import {
   AlertIcon,
-  ChatbotSparkleIcon,
   CloseCircleIcon,
   PaperclipIcon,
-  RefreshIcon,
   RestartIcon,
   SendIcon,
 } from './Icons';
+
+const NEXTWAVE_MARK_SRC =
+  '/NextWave%20Logo%20PNG/NextWave%20Logo%20PNG/Logo%20Mark%20Only%20-%20Vertical%20-%20For%20Dark%404x.png';
 
 const INITIAL_MESSAGES = [
   {
@@ -233,7 +234,14 @@ export default function Chatbot({ initialOpen = false }) {
           isOpen ? 'scale-95 opacity-0 pointer-events-none invisible' : 'scale-100 opacity-100 visible'
         }`}
       >
-        <ChatbotSparkleIcon size={26} />
+        <img
+          src={NEXTWAVE_MARK_SRC}
+          alt=""
+          aria-hidden="true"
+          width={24}
+          height={24}
+          className="w-6 h-6 object-contain pointer-events-none select-none"
+        />
       </button>
 
       <div
@@ -242,27 +250,44 @@ export default function Chatbot({ initialOpen = false }) {
         aria-modal={isOpen ? 'true' : undefined}
         aria-hidden={!isOpen}
         aria-label="Next Wave Assistant"
-        className={`fixed bottom-[140px] right-4 w-[min(24rem,calc(100vw-2rem))] h-[500px] max-h-[calc(100vh-160px)] bg-white rounded-[2px] shadow-2xl flex flex-col overflow-hidden transition-[transform,opacity] duration-200 z-50 origin-bottom-right border border-[#262626]/25 ${
+        className={`fixed bottom-[140px] right-4 w-[min(23.5rem,calc(100vw-2rem))] h-[520px] max-h-[calc(100vh-160px)] bg-white rounded-2xl shadow-[0_12px_36px_rgba(9,19,69,0.22)] flex flex-col overflow-hidden transition-[transform,opacity] duration-200 z-50 origin-bottom-right border border-[#CCCCCC]/70 ${
           isOpen ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0 pointer-events-none'
         }`}
       >
-        <div className="bg-[#262626] text-white px-4 h-14 flex justify-between items-center z-10 border-b border-white/10">
-          <div className="flex items-center gap-3">
-            <img
-              src="/NextWave%20Logo%20PNG/NextWave%20Logo%20PNG/Logo%20Mark%20Only%20-%20Vertical%20-%20For%20Dark%404x.png"
-              alt="Next Wave"
-              className="w-5 h-5 object-contain"
-            />
-            <h3 className="font-poppins font-medium text-sm tracking-wide">Next Wave Assistant</h3>
+        {/* Messenger-style header */}
+        <div className="bg-white px-3.5 py-2.5 flex justify-between items-center z-10 border-b border-[#CCCCCC]/60 shadow-[0_1px_2px_rgba(9,19,69,0.04)]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="relative w-9 h-9 rounded-full bg-[linear-gradient(135deg,#0E9ED9_0%,#076C96_100%)] flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(7,108,150,0.25)]">
+              <img
+                src={NEXTWAVE_MARK_SRC}
+                alt="Next Wave"
+                width={18}
+                height={18}
+                className="w-[18px] h-[18px] object-contain select-none"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#12803E] border-2 border-white"
+              />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-poppins font-semibold text-sm text-[#262626] leading-tight truncate">
+                Next Wave
+              </h3>
+              <p className="text-xs font-sans text-[#666666] leading-tight mt-0.5 truncate">
+                Active now · AI Assistant
+              </p>
+            </div>
           </div>
-          <div className="flex items-center">
+
+          <div className="flex items-center gap-0.5 shrink-0">
             <button
               type="button"
               onClick={handleClearChat}
               disabled={!canClear}
               aria-label="Clear conversation"
               title="Clear conversation"
-              className="w-11 h-11 flex items-center justify-center text-white/85 hover:text-white disabled:text-white/35 disabled:cursor-not-allowed transition-colors"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#076C96] hover:bg-[#F7F7F7] active:scale-95 disabled:text-[#CCCCCC] disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors"
             >
               <RestartIcon size={18} />
             </button>
@@ -270,63 +295,107 @@ export default function Chatbot({ initialOpen = false }) {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close assistant"
-              className="w-11 h-11 flex items-center justify-center text-white/85 hover:text-white transition-colors"
+              title="Close chat"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#076C96] hover:bg-[#F7F7F7] active:scale-95 transition-colors"
             >
               <CloseCircleIcon size={20} />
             </button>
           </div>
         </div>
 
-        <div className="px-4 py-2 bg-[#F7F7F7] border-b border-[#CCCCCC] text-xs font-sans text-[#262626]/75 leading-snug">
-          AI responses use Google Gemini. Avoid sharing confidential credentials.{' '}
-          <Link href="/privacy-policy" className="text-[#076C96] font-semibold underline underline-offset-2">
+        <div className="px-3.5 py-1.5 bg-[#F7F7F7] border-b border-[#CCCCCC]/50 text-xs font-sans text-[#666666] text-center leading-snug">
+          Powered by Google Gemini · Don&apos;t share credentials ·{' '}
+          <Link
+            href="/privacy-policy"
+            className="text-[#076C96] font-semibold underline underline-offset-2 whitespace-nowrap"
+          >
             Privacy Policy
           </Link>
         </div>
 
-        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F7F7F7]">
-          {messages.map((msg, idx) => (
-            <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+        {/* Messenger-style conversation feed */}
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-2.5 bg-white">
+          {messages.map((msg, idx) => {
+            const isUser = msg.role === 'user';
+            const nextMsg = messages[idx + 1];
+            const showAvatar = !isUser && (!nextMsg || nextMsg.role === 'user');
+
+            return (
               <div
-                className={`max-w-[84%] rounded-[2px] p-3.5 flex flex-col gap-2 ${
-                  msg.role === 'user'
-                    ? 'bg-[#076C96] text-white'
-                    : 'bg-white border border-[#CCCCCC] text-[#262626] whitespace-pre-wrap'
-                }`}
+                key={idx}
+                className={`flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
-                {msg.attachment && (
-                  <img
-                    src={msg.attachment}
-                    alt="Uploaded attachment"
-                    className="max-w-full object-contain border border-white/20"
-                    style={{ maxHeight: '150px' }}
-                  />
+                {!isUser && (
+                  showAvatar ? (
+                    <div className="w-7 h-7 rounded-full bg-[linear-gradient(135deg,#0E9ED9_0%,#076C96_100%)] flex items-center justify-center shrink-0">
+                      <img
+                        src={NEXTWAVE_MARK_SRC}
+                        alt=""
+                        aria-hidden="true"
+                        width={14}
+                        height={14}
+                        className="w-3.5 h-3.5 object-contain select-none"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-7 shrink-0" aria-hidden="true" />
+                  )
                 )}
-                {msg.content && <p className="text-sm font-sans leading-relaxed">{msg.content}</p>}
+                <div
+                  className={`max-w-[78%] px-3.5 py-2.5 flex flex-col gap-2 ${
+                    isUser
+                      ? 'bg-[linear-gradient(135deg,#076C96_0%,#055475_100%)] text-white rounded-[18px] rounded-br-[4px] shadow-[0_2px_8px_rgba(7,108,150,0.18)]'
+                      : 'bg-[#CCCCCC]/30 text-[#262626] rounded-[18px] rounded-bl-[4px] whitespace-pre-wrap'
+                  }`}
+                >
+                  {msg.attachment && (
+                    <img
+                      src={msg.attachment}
+                      alt="Uploaded attachment"
+                      className="max-w-full rounded-xl object-contain"
+                      style={{ maxHeight: '160px' }}
+                    />
+                  )}
+                  {msg.content && (
+                    <p className="text-sm font-sans leading-relaxed break-words">{msg.content}</p>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
+
           {messages.length === 1 && (
-            <div className="flex flex-col gap-2 pt-2">
-              <p className="text-xs text-[#262626]/80 font-poppins font-medium">Suggested questions:</p>
-              <div className="flex flex-wrap gap-2">
-                {suggestedQuestions.map((q, idx) => (
-                  <button
-                    type="button"
-                    key={idx}
-                    onClick={() => sendMessage(q)}
-                    className="bg-white border border-[#076C96] text-[#076C96] text-xs font-sans font-semibold px-3 py-2 rounded-[2px] hover:bg-[#076C96] hover:text-white transition-colors text-left"
-                  >
-                    {q}
-                  </button>
-                ))}
-              </div>
+            <div className="flex flex-col items-end gap-1.5 pt-2">
+              <p className="text-xs text-[#666666] font-sans pr-1">Quick replies</p>
+              {suggestedQuestions.map((q, idx) => (
+                <button
+                  type="button"
+                  key={idx}
+                  onClick={() => sendMessage(q)}
+                  className="max-w-[86%] rounded-full border border-[#076C96]/40 bg-white text-[#076C96] text-xs font-sans font-semibold px-3.5 py-2 hover:bg-[#076C96] hover:text-white hover:border-[#076C96] active:scale-[0.98] transition-all text-left shadow-[0_1px_2px_rgba(9,19,69,0.04)]"
+                >
+                  {q}
+                </button>
+              ))}
             </div>
           )}
+
           {isLoading && (
-            <div className="flex justify-start" role="status" aria-label="Assistant is typing">
-              <div className="bg-white border border-[#CCCCCC] text-[#262626] rounded-[2px] p-3">
-                <RefreshIcon size={18} className="animate-spin text-[#076C96]" />
+            <div className="flex items-end gap-2" role="status" aria-label="Next Wave is typing">
+              <div className="w-7 h-7 rounded-full bg-[linear-gradient(135deg,#0E9ED9_0%,#076C96_100%)] flex items-center justify-center shrink-0">
+                <img
+                  src={NEXTWAVE_MARK_SRC}
+                  alt=""
+                  aria-hidden="true"
+                  width={14}
+                  height={14}
+                  className="w-3.5 h-3.5 object-contain select-none"
+                />
+              </div>
+              <div className="bg-[#CCCCCC]/30 rounded-[18px] rounded-bl-[4px] px-4 py-3 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#666666] animate-pulse motion-reduce:animate-none" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#666666] animate-pulse motion-reduce:animate-none [animation-delay:200ms]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#666666] animate-pulse motion-reduce:animate-none [animation-delay:400ms]" />
               </div>
             </div>
           )}
@@ -335,7 +404,7 @@ export default function Chatbot({ initialOpen = false }) {
         {uploadError && (
           <div
             role="alert"
-            className="px-3 py-2 bg-[#FEF2F2] border-t border-[#B91C1C] text-[#991B1B] text-xs font-sans flex items-center justify-between gap-2"
+            className="px-3.5 py-2 bg-[#FEF2F2] border-t border-[#CCCCCC]/60 text-[#991B1B] text-xs font-sans flex items-center justify-between gap-2"
           >
             <div className="flex items-center gap-2">
               <AlertIcon size={16} />
@@ -345,7 +414,7 @@ export default function Chatbot({ initialOpen = false }) {
               type="button"
               onClick={() => setUploadError('')}
               aria-label="Dismiss attachment warning"
-              className="w-8 h-8 flex items-center justify-center shrink-0"
+              className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 hover:bg-black/5"
             >
               <CloseCircleIcon size={16} />
             </button>
@@ -353,28 +422,39 @@ export default function Chatbot({ initialOpen = false }) {
         )}
 
         {attachment && (
-          <div className="px-3 py-2 bg-[#F7F7F7] border-t border-[#CCCCCC] flex items-center justify-between">
-            <div className="flex items-center gap-2 overflow-hidden">
-              <img src={attachment.url} alt="Attachment preview" className="h-10 w-10 object-cover border border-[#CCCCCC]" />
-              <span className="text-xs text-[#262626] truncate flex-1 font-sans">Image Attached</span>
+          <div className="px-3.5 py-2 bg-[#F7F7F7] border-t border-[#CCCCCC]/60 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 overflow-hidden">
+              <img
+                src={attachment.url}
+                alt="Attachment preview"
+                className="h-10 w-10 rounded-xl object-cover border border-[#CCCCCC]/70"
+              />
+              <span className="text-xs text-[#262626] truncate flex-1 font-sans font-medium">
+                Image ready to send
+              </span>
             </div>
             <button
               type="button"
               onClick={removeAttachment}
               aria-label="Remove attachment"
-              className="w-11 h-11 flex items-center justify-center text-[#262626]/75 hover:text-[#262626]"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#666666] hover:text-[#262626] hover:bg-black/5 transition-colors"
             >
               <CloseCircleIcon size={18} />
             </button>
           </div>
         )}
 
-        <form onSubmit={handleSend} className="p-2.5 bg-white border-t border-[#CCCCCC] flex gap-2 items-center">
+        {/* Messenger-style pill composer */}
+        <form
+          onSubmit={handleSend}
+          className="px-2.5 py-2.5 bg-white border-t border-[#CCCCCC]/60 flex gap-1.5 items-center"
+        >
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Attach an image"
-            className="w-11 h-11 shrink-0 flex items-center justify-center text-[#262626]/80 hover:text-[#076C96] transition-colors rounded-[2px] hover:bg-[#F7F7F7]"
+            title="Attach image"
+            className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-[#076C96] hover:bg-[#F7F7F7] active:scale-95 transition-colors"
           >
             <PaperclipIcon size={19} />
           </button>
@@ -391,15 +471,16 @@ export default function Chatbot({ initialOpen = false }) {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about marketing, ads..."
+            placeholder="Type a message..."
             aria-label="Chat message"
-            className="flex-1 bg-[#F7F7F7] border border-[#CCCCCC] rounded-[2px] px-3.5 h-11 text-base sm:text-sm focus:outline-none focus:border-[#076C96] transition-colors text-[#262626] placeholder:text-[#666666]"
+            className="flex-1 min-w-0 bg-[#CCCCCC]/30 border border-transparent rounded-full px-4 h-10 text-base sm:text-sm focus:outline-none focus:border-[#076C96]/40 focus:bg-white transition-colors text-[#262626] placeholder:text-[#666666]"
           />
           <button
             type="submit"
             disabled={(!input.trim() && !attachment) || isLoading}
             aria-label="Send message"
-            className="w-11 h-11 shrink-0 flex items-center justify-center bg-[#076C96] text-white rounded-[2px] hover:bg-[#055475] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            title="Send"
+            className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center bg-[#076C96] text-white hover:bg-[#055475] active:scale-95 transition-all disabled:bg-[#F7F7F7] disabled:text-[#666666]/60 disabled:cursor-not-allowed"
           >
             <SendIcon size={18} />
           </button>
