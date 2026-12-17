@@ -7,6 +7,7 @@ import WhatsAppCTA from '../components/WhatsAppCTA';
 import MessengerCTA from '../components/MessengerCTA';
 import ChatbotLauncher from '../components/ChatbotLauncher';
 import CookieConsent from '../components/CookieConsent';
+import { GOOGLE_RATING_SUMMARY } from '../data/googleReviews';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -47,6 +48,13 @@ const ORGANIZATION_JSON_LD = {
     addressLocality: 'Chattogram',
     postalCode: '4203',
     addressCountry: 'BD',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: GOOGLE_RATING_SUMMARY.rating,
+    reviewCount: String(GOOGLE_RATING_SUMMARY.reviewCount),
+    bestRating: '5',
+    worstRating: '1',
   },
   sameAs: [
     'https://www.facebook.com/nextwaves.agency',

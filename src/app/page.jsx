@@ -9,6 +9,7 @@ import Industries from '@/components/Industries';
 import Clients from '@/components/Clients';
 import Team from '@/components/Team';
 import Insights from '@/components/Insights';
+import GoogleReviews from '@/components/GoogleReviews';
 import CTA from '@/components/CTA';
 
 export const dynamic = 'force-static';
@@ -45,7 +46,10 @@ export default function HomePage() {
       {/* 9. Thinking Beyond the Campaign (Insights) */}
       <Insights />
 
-      {/* 10. Start a Conversation */}
+      {/* 10. Verified Client Proof (5.0 Google Reviews) */}
+      <GoogleReviews />
+
+      {/* 11. Say Hello CTA */}
       <CTA />
     </>
   );
