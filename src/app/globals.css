@@ -79,16 +79,6 @@ section[id] {
   100% { transform: translateX(-50%); }
 }
 
-.behance-marquee {
-  display: flex;
-  width: max-content;
-  animation: clientMarquee 36s linear infinite;
-}
-
-.behance-marquee:hover {
-  animation-play-state: paused;
-}
-
 .clients-marquee-ltr {
   display: flex;
   width: max-content;
@@ -185,7 +175,6 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .behance-marquee,
   .clients-marquee-ltr,
   .clients-marquee-ltr-slow,
   .hero-caret,

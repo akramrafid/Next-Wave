@@ -102,9 +102,9 @@ const Hero = () => {
       {/* Main Architectural Full-Width Hero Frame */}
       <div className="max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-14 relative z-10 w-full">
         <div className="border-x border-white/20">
-          <div className="px-7 sm:px-12 lg:px-16 py-20 sm:py-28 lg:py-36 min-h-[560px] sm:min-h-[640px] lg:min-h-[calc(100svh-104px)] flex flex-col items-center justify-center text-center">
-            <div className="max-w-5xl mx-auto w-full flex flex-col items-center">
-              <h1 className="hero-anim font-poppins font-medium text-[clamp(2.5rem,5.2vw,4.75rem)] tracking-[-0.025em] leading-[1.06] text-white mb-7 [text-wrap:balance]">
+          <div className="px-7 sm:px-12 lg:px-16 py-16 sm:py-24 lg:py-28 min-h-[460px] sm:min-h-[540px] flex flex-col items-center justify-center text-center">
+            <div className="max-w-4xl mx-auto w-full flex flex-col items-center">
+              <h1 className="hero-anim font-poppins font-medium text-[clamp(2.35rem,4.8vw,4.25rem)] tracking-[-0.025em] leading-[1.06] text-white mb-6 [text-wrap:balance]">
                 Marketing That Moves Business Forward.
               </h1>
 
